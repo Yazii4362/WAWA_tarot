@@ -79,10 +79,10 @@ export function TarotCardView({
             inset: 0,
             backfaceVisibility: "hidden",
             WebkitBackfaceVisibility: "hidden",
-            borderRadius: 18,
+            borderRadius: 6,
             overflow: "hidden",
             boxShadow:
-              "0 14px 36px rgba(33, 80, 130, 0.32), 0 0 0 1px rgba(217, 169, 58, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.18)",
+              "4px 4px 0 rgba(18, 42, 69, 0.42), 0 0 0 2px #1A3A5C",
           }}
         >
           <CardBack />
@@ -95,11 +95,11 @@ export function TarotCardView({
             backfaceVisibility: "hidden",
             WebkitBackfaceVisibility: "hidden",
             transform: `rotateY(180deg) ${reversed ? "rotate(180deg)" : ""}`,
-            borderRadius: 18,
+            borderRadius: 6,
             overflow: "hidden",
-            background: "#fcf2da",
+            background: "#FAFDFE",
             boxShadow:
-              "0 18px 44px rgba(33, 80, 130, 0.32), 0 0 0 1.5px rgba(217, 169, 58, 0.55), inset 0 0 0 1px rgba(255, 230, 150, 0.6)",
+              "5px 5px 0 rgba(18, 42, 69, 0.42), 0 0 0 2px #1A3A5C",
           }}
         >
           {drawn && (

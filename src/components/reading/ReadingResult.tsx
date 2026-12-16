@@ -36,23 +36,41 @@ export function ReadingResult({
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.55, ease: [0.2, 0.7, 0.2, 1] }}
     >
-      <ResultIntro spread={spread} question={question} />
+      <div className="result-window y2k-window">
+        <div className="y2k-window__bar y2k-window__bar--result">
+          <span className="y2k-window__app" aria-hidden="true">
+            🐕
+          </span>
+          <span className="y2k-window__name">wawa_result.exe</span>
+          <span className="y2k-window__controls" aria-hidden="true">
+            <i />
+            <i />
+            <i />
+          </span>
+        </div>
 
-      <TwinCommentary spread={spread} cards={cards} />
+        <div className="result-window__body">
+          <ResultIntro spread={spread} question={question} />
 
-      <p className="result-disclaimer">
-        ※ 와와는 점쟁이가 아닙니다. 메이저 22장 핵심 덱을 천사(강점·기회)와 악마(리스크·주의점)의 두 시선으로 읽어 줄 뿐이에요. 결정은 결국 당신의 몫이에요.
-      </p>
+          <TwinCommentary spread={spread} cards={cards} />
 
-      <ResultCta
-        spread={spread}
-        question={question}
-        onReshuffle={onReshuffle}
-        onReset={onReset}
-      />
+          <p className="result-disclaimer">
+            ※ 와와는 점쟁이가 아닙니다. 메이저 22장 핵심 덱을 천사(강점·기회)와
+            악마(리스크·주의점)의 두 시선으로 읽어 줄 뿐이에요. 결정은 결국 당신의
+            몫이에요.
+          </p>
 
-      {/* 애드센스/애드핏 승인 후 환경변수만 설정하면 결과 하단에 광고가 붙는다 */}
-      <AdSlot slotId="reading-result" />
+          <ResultCta
+            spread={spread}
+            question={question}
+            onReshuffle={onReshuffle}
+            onReset={onReset}
+          />
+
+          {/* 애드센스/애드핏 승인 후 환경변수만 설정하면 결과 창 맨 아래에 광고가 붙는다 */}
+          <AdSlot slotId="reading-result" />
+        </div>
+      </div>
     </motion.section>
   );
 }

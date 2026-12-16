@@ -6,6 +6,7 @@ import { getCategory, getQuestion, type Category } from "../data/categories";
 import type { DrawnCard } from "../utils/tarot";
 import { buildPickPool } from "../utils/tarot";
 import { ReadingHeader } from "../components/reading/ReadingHeader";
+import { StepBar } from "../components/reading/StepBar";
 import { AskPanel } from "../components/reading/AskPanel";
 import { ShuffleStage } from "../components/reading/ShuffleStage";
 import { PickStage } from "../components/reading/PickStage";
@@ -147,6 +148,7 @@ export function Reading() {
   return (
     <div className="reading">
       <ReadingHeader spread={spread} />
+      <StepBar phase={phase} />
 
       {phase === "ask" && (
         <AskPanel

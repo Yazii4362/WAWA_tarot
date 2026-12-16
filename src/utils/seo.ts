@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 
 /** 서비스의 배포 기준 URL (GitHub Pages 서브패스 포함, 끝 슬래시 없음) */
-export const SITE_URL = "https://yazii4362.github.io/WAWA_tarot";
+export const SITE_URL = "https://wawa-tarot.vercel.app";
 export const SITE_NAME = "와와타로";
 export const DEFAULT_TITLE = "와와타로 · 한 장의 카드, 천사와 악마의 두 시선";
 export const DEFAULT_DESCRIPTION =

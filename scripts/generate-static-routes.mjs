@@ -14,7 +14,7 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const DIST = join(ROOT, "dist");
-const SITE = "https://yazii4362.github.io/WAWA_tarot";
+const SITE = "https://wawa-tarot.vercel.app";
 
 const ROUTES = [
   {

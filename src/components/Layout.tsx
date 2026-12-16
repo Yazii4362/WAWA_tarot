@@ -1,7 +1,13 @@
 import { useEffect, useState } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 import { WawaLogoMark } from "./WawaLogoMark";
-import { categories } from "../data/categories";
+
+/** 상단 GNB — 3개 핵심 메뉴 (리딩 · 도감 · 소개) */
+const NAV_ITEMS = [
+  { to: "/reading", emoji: "🔮", label: "리딩하기", accent: "reading" },
+  { to: "/guide", emoji: "📖", label: "타로 도감", accent: "guide" },
+  { to: "/about", emoji: "❔", label: "와와 소개", accent: "about" },
+] as const;
 
 export function Layout() {
   const [scrolled, setScrolled] = useState(false);
@@ -33,7 +39,7 @@ export function Layout() {
       </div>
 
       <header className={`app-header ${scrolled ? "is-scrolled" : ""}`}>
-        <div className="app-header__inner">
+        <div className="app-header__inner lp-cut">
           <Link to="/" className="brand" aria-label="와와타로 홈으로">
             <WawaLogoMark className="brand__mark" size={40} />
             <span className="brand__title">WAWA TAROT</span>
@@ -55,30 +61,18 @@ export function Layout() {
             className={`nav ${menuOpen ? "is-open" : ""}`}
             aria-label="메인 메뉴"
           >
-            {categories.map((c) => (
+            {NAV_ITEMS.map((item) => (
               <NavLink
-                key={c.id}
-                to={`/c/${c.id}`}
-                className={`nav__link nav__link--${c.accent}`}
+                key={item.to}
+                to={item.to}
+                className={`nav__link nav__link--${item.accent}`}
               >
                 <span className="nav__emoji" aria-hidden="true">
-                  {c.emoji}
+                  {item.emoji}
                 </span>
-                <span className="nav__text">{c.name}</span>
+                <span className="nav__text">{item.label}</span>
               </NavLink>
             ))}
-            <NavLink to="/guide" className="nav__link nav__link--guide">
-              <span className="nav__emoji" aria-hidden="true">
-                📖
-              </span>
-              <span className="nav__text">타로 가이드</span>
-            </NavLink>
-            <NavLink to="/about" className="nav__link nav__link--about">
-              <span className="nav__emoji" aria-hidden="true">
-                ❔
-              </span>
-              <span className="nav__text">와와는?</span>
-            </NavLink>
           </nav>
         </div>
       </header>
@@ -89,7 +83,8 @@ export function Layout() {
 
       <footer className="app-footer">
         <nav className="app-footer__links" aria-label="사이트 안내">
-          <Link to="/guide">타로 가이드</Link>
+          <Link to="/reading">리딩하기</Link>
+          <Link to="/guide">타로 도감</Link>
           <Link to="/about">와와 소개</Link>
           <Link to="/privacy">개인정보처리방침</Link>
           <Link to="/terms">이용약관</Link>

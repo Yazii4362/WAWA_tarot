@@ -1,8 +1,54 @@
-import { Link } from "react-router-dom";
+import { useEffect, useMemo, useState } from "react";
+import { Link, useLocation } from "react-router-dom";
 import { AdSlot } from "../components/AdSlot";
 import { spreads } from "../data/spreads";
 import { majorArcana } from "../data/tarotCards";
+import { getVoice } from "../data/voiceTexts";
 import { useSeo } from "../utils/seo";
+
+/* ── 타로 도감: 키워드 필터 + 접고 펴는 아코디언 ──
+ * 22장 전부가 DOM에 마운트된 상태로 유지된다(<details>).
+ * 필터는 "전체"가 기본값이라 크롤러/첫 방문자는 22장 전체 텍스트를 그대로 읽는다. */
+type GuideTheme = "all" | "love" | "career" | "mind";
+
+const GUIDE_FILTERS: { id: GuideTheme; emoji: string; label: string }[] = [
+  { id: "all", emoji: "🌙", label: "전체" },
+  { id: "love", emoji: "💖", label: "연애" },
+  { id: "career", emoji: "🎓", label: "진로" },
+  { id: "mind", emoji: "☁️", label: "마음" },
+];
+
+const THEME_LABEL: Record<Exclude<GuideTheme, "all">, string> = {
+  love: "연애",
+  career: "진로",
+  mind: "마음",
+};
+
+/** 카드별 주제 태그 (한 장이 여러 필터에 걸칠 수 있음) */
+const ARCANA_THEMES: Record<string, Exclude<GuideTheme, "all">[]> = {
+  major_00: ["career", "mind"],
+  major_01: ["career", "mind"],
+  major_02: ["love", "mind"],
+  major_03: ["love", "mind"],
+  major_04: ["career"],
+  major_05: ["career", "love"],
+  major_06: ["love", "career"],
+  major_07: ["career", "love"],
+  major_08: ["love", "career"],
+  major_09: ["mind"],
+  major_10: ["career", "love"],
+  major_11: ["career", "love"],
+  major_12: ["mind", "career"],
+  major_13: ["career", "mind"],
+  major_14: ["love", "mind"],
+  major_15: ["love", "mind"],
+  major_16: ["career", "mind"],
+  major_17: ["love", "mind"],
+  major_18: ["love", "mind"],
+  major_19: ["love", "career"],
+  major_20: ["career", "mind"],
+  major_21: ["career", "love"],
+};
 
 interface SpreadAdvice {
   badge: string;
@@ -125,6 +171,74 @@ export function Guide() {
       "와와타로 타로 가이드. 메이저 22장 핵심 덱과 천사(강점·기회) × 악마(리스크·주의점) 양면 리딩, 스프레드 고르는 법(원카드·쓰리 카드·러브·파이브 카드), 정방향·역방향 해석 원리, 좋은 질문 작성법, 메이저 아르카나 22장 핵심 키워드와 자주 묻는 질문을 정리했습니다.",
     path: "/guide",
   });
+
+  const location = useLocation();
+  const [theme, setTheme] = useState<GuideTheme>("all");
+  const [openIds, setOpenIds] = useState<Set<string>>(() => new Set());
+
+  // /guide#arcana-major_06 처럼 해시로 진입하면 해당 카드를 펼치고 스크롤
+  useEffect(() => {
+    const hash = location.hash;
+    if (!hash.startsWith("#arcana-")) return;
+    const id = hash.slice("#arcana-".length);
+    if (!ARCANA_THEMES[id]) return;
+    setOpenIds((prev) => {
+      const next = new Set(prev);
+      next.add(id);
+      return next;
+    });
+    const timer = window.setTimeout(() => {
+      document
+        .getElementById(`arcana-${id}`)
+        ?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 80);
+    return () => window.clearTimeout(timer);
+  }, [location.hash]);
+
+  const filterCounts = useMemo(() => {
+    const counts: Record<GuideTheme, number> = {
+      all: majorArcana.length,
+      love: 0,
+      career: 0,
+      mind: 0,
+    };
+    for (const card of majorArcana) {
+      for (const t of ARCANA_THEMES[card.id] ?? []) counts[t] += 1;
+    }
+    return counts;
+  }, []);
+
+  const visibleCards = useMemo(
+    () =>
+      theme === "all"
+        ? majorArcana
+        : majorArcana.filter((card) =>
+            (ARCANA_THEMES[card.id] ?? []).includes(theme)
+          ),
+    [theme]
+  );
+
+  const allExpanded =
+    visibleCards.length > 0 &&
+    visibleCards.every((card) => openIds.has(card.id));
+
+  const toggleAll = () => {
+    if (allExpanded) {
+      setOpenIds(new Set());
+      return;
+    }
+    setOpenIds(new Set(visibleCards.map((card) => card.id)));
+  };
+
+  const handleToggle = (id: string, isOpen: boolean) => {
+    setOpenIds((prev) => {
+      if (prev.has(id) === isOpen) return prev;
+      const next = new Set(prev);
+      if (isOpen) next.add(id);
+      else next.delete(id);
+      return next;
+    });
+  };
 
   return (
     <div className="doc guide">
@@ -378,46 +492,143 @@ export function Guide() {
           </p>
         </div>
 
-        <div className="arcana-grid">
-          {majorArcana.map((card) => (
-            <article key={card.id} id={`arcana-${card.id}`} className="arcana-card">
-              <header className="arcana-card__head">
-                <span className="arcana-card__num">
-                  {String(card.number).padStart(2, "0")}
+        <div className="arcana-toolbar">
+          <div
+            className="arcana-filters"
+            role="group"
+            aria-label="메이저 아르카나 키워드 필터"
+          >
+            {GUIDE_FILTERS.map((f) => (
+              <button
+                key={f.id}
+                type="button"
+                className={`arcana-filter ${
+                  theme === f.id ? "is-active" : ""
+                }`}
+                aria-pressed={theme === f.id}
+                onClick={() => setTheme(f.id)}
+              >
+                <span aria-hidden="true">{f.emoji}</span>
+                <span>{f.label}</span>
+                <span className="arcana-filter__count">
+                  {filterCounts[f.id]}
                 </span>
-                <div className="arcana-card__title">
-                  <h3>{card.name}</h3>
-                  <span className="arcana-card__en">{card.nameEn}</span>
-                </div>
-              </header>
+              </button>
+            ))}
+          </div>
+          <button
+            type="button"
+            className="arcana-toggle-all"
+            onClick={toggleAll}
+            aria-expanded={allExpanded}
+          >
+            {allExpanded ? "전체 접기 ▲" : "전체 펼치기 ▼"}
+          </button>
+        </div>
 
-              <div className="arcana-card__row arcana-card__row--up">
-                <span className="arcana-card__label">정방향</span>
-                <div className="arcana-card__kw">
-                  {card.keywords.map((k) => (
-                    <span key={k} className="kw">
-                      {k}
-                    </span>
-                  ))}
-                </div>
-                <p>{card.meaning}</p>
-              </div>
+        <p className="arcana-count" aria-live="polite">
+          {theme === "all"
+            ? "메이저 아르카나 22장 전체"
+            : `‘${THEME_LABEL[theme]}’ 키워드에 걸리는 카드 ${visibleCards.length}장`}
+          {" · "}카드를 누르면 정방향·역방향 해석과 천사·악마의 한 줄이 펼쳐져요.
+        </p>
 
-              <div className="arcana-card__row arcana-card__row--rev">
-                <span className="arcana-card__label arcana-card__label--rev">
-                  역방향
-                </span>
-                <div className="arcana-card__kw">
-                  {card.keywordsRev.map((k) => (
-                    <span key={k} className="kw kw--rev">
-                      {k}
-                    </span>
-                  ))}
+        <div className="arcana-list">
+          {visibleCards.map((card) => {
+            const themes = ARCANA_THEMES[card.id] ?? [];
+            const isOpen = openIds.has(card.id);
+            return (
+              <details
+                key={card.id}
+                id={`arcana-${card.id}`}
+                className="arcana-item"
+                open={isOpen}
+                onToggle={(e) =>
+                  handleToggle(card.id, e.currentTarget.open)
+                }
+              >
+                <summary className="arcana-item__summary">
+                  <span className="arcana-item__num" aria-hidden="true">
+                    {String(card.number).padStart(2, "0")}
+                  </span>
+                  <span className="arcana-item__title">
+                    <h3>{card.name}</h3>
+                    <span className="arcana-item__en">{card.nameEn}</span>
+                  </span>
+                  <span className="arcana-item__tags">
+                    {themes.map((t) => (
+                      <span
+                        key={t}
+                        className={`arcana-tag arcana-tag--${t}`}
+                      >
+                        {THEME_LABEL[t]}
+                      </span>
+                    ))}
+                  </span>
+                  <span className="arcana-item__keywords">
+                    {card.keywords.slice(0, 3).map((k) => (
+                      <span key={k} className="kw">
+                        {k}
+                      </span>
+                    ))}
+                  </span>
+                  <span className="arcana-item__chev" aria-hidden="true">
+                    +
+                  </span>
+                </summary>
+
+                <div className="arcana-item__body">
+                  <div className="arcana-item__thumb">
+                    <img
+                      src={card.image}
+                      alt={`${card.name} (${card.nameEn}) 카드 이미지`}
+                      loading="lazy"
+                      draggable={false}
+                    />
+                  </div>
+
+                  <div className="arcana-item__rows">
+                    <div className="arcana-row arcana-row--up">
+                      <span className="arcana-card__label">정방향</span>
+                      <div className="arcana-card__kw">
+                        {card.keywords.map((k) => (
+                          <span key={k} className="kw">
+                            {k}
+                          </span>
+                        ))}
+                      </div>
+                      <p>{card.meaning}</p>
+                    </div>
+
+                    <div className="arcana-row arcana-row--rev">
+                      <span className="arcana-card__label arcana-card__label--rev">
+                        역방향
+                      </span>
+                      <div className="arcana-card__kw">
+                        {card.keywordsRev.map((k) => (
+                          <span key={k} className="kw kw--rev">
+                            {k}
+                          </span>
+                        ))}
+                      </div>
+                      <p>{card.meaningRev}</p>
+                    </div>
+
+                    <div className="arcana-item__voices">
+                      <p className="arcana-voice arcana-voice--angel">
+                        <span className="arcana-voice__tag">😇 천사 와와</span>
+                        {getVoice(card, "angel", false)}
+                      </p>
+                      <p className="arcana-voice arcana-voice--demon">
+                        <span className="arcana-voice__tag">😈 악마 와와</span>
+                        {getVoice(card, "demon", false)}
+                      </p>
+                    </div>
+                  </div>
                 </div>
-                <p>{card.meaningRev}</p>
-              </div>
-            </article>
-          ))}
+              </details>
+            );
+          })}
         </div>
 
         <p className="guide-note">

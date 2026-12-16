@@ -6,12 +6,9 @@ import { getVoice } from "../../data/voiceTexts";
 /**
  * 결과 페이지 본체 — 천사/악마 두 시선을 좌우로 나란히 보여주는 트윈 패널.
  *
- *  ┌────────────────┐  ┌────────────────┐
- *  │ 😇 천사와와    │  │ 😈 악마와와    │
- *  │  3장 voice     │  │  3장 voice     │
- *  │  하이라이트 인용│  │  하이라이트 인용│
- *  │  픽셀 메터 ×3  │  │  픽셀 메터 ×3  │
- *  └────────────────┘  └────────────────┘
+ *  ┌ 기회 vs 리스크 게이지  (상단 요약 바)          ┐
+ *  ├ 😇 천사와와(강점·기회)   │ 😈 악마와와(리스크·주의점) ┤
+ *  └ 행동 한 줄 요약 (하단)                        ┘
  *
  * - 메이저 22장 핵심 덱 기준. 카드 갯수에 상관 없이(1/3/5) 카드별 voice 를 한 줄씩 풀어 보여준다.
  * - 메터 점수는 메이저 22장의 정/역 비율과 카드 번호 흐름으로 결정 (deterministic).
@@ -32,37 +29,97 @@ export function TwinCommentary({
   const scores = buildTwinScores(cards);
   const labels = getMetricLabels(spread.id);
 
+  const angelMeters: PanelMeter[] = [
+    { label: labels.angel[0], value: scores.angel.a },
+    { label: labels.angel[1], value: scores.angel.b },
+    { label: labels.angel[2], value: scores.angel.c },
+  ];
+  const demonMeters: PanelMeter[] = [
+    { label: labels.demon[0], value: scores.demon.a },
+    { label: labels.demon[1], value: scores.demon.b },
+    { label: labels.demon[2], value: scores.demon.c },
+  ];
+
+  const avg = (list: PanelMeter[]) =>
+    list.reduce((sum, m) => sum + m.value, 0) / Math.max(1, list.length);
+  const angelAvg = avg(angelMeters);
+  const demonAvg = avg(demonMeters);
+  const total = Math.max(0.01, angelAvg + demonAvg);
+  const chancePct = Math.round((angelAvg / total) * 100);
+  const riskPct = 100 - chancePct;
+
+  const topAngel = topMeter(angelMeters);
+  const topDemon = topMeter(demonMeters);
+  const actionLine = buildActionLine(chancePct, topAngel.label, topDemon.label);
+
   return (
     <div className="twin-commentary">
-      <CommentaryPanel
-        side="angel"
-        title="천사 와와 · 강점·기회"
-        tagline="같은 카드에서 강점과 기회, 열려 있는 쪽을 먼저 읽어요."
-        spread={spread}
-        cards={cards}
-        focalQuote={focalAngel}
-        meters={[
-          { label: labels.angel[0], value: scores.angel.a },
-          { label: labels.angel[1], value: scores.angel.b },
-          { label: labels.angel[2], value: scores.angel.c },
-        ]}
-        delay={0.05}
-      />
+      <section
+        className="twin-gauge"
+        aria-label="기회 대 리스크 요약 게이지"
+      >
+        <div className="twin-gauge__head">
+          <span className="twin-gauge__title">
+            <span aria-hidden="true">😇</span> 기회 vs 리스크{" "}
+            <span aria-hidden="true">😈</span>
+          </span>
+          <span className="twin-gauge__score">
+            <strong className="twin-gauge__score-angel">
+              기회 {chancePct}
+            </strong>
+            <span className="twin-gauge__vs">VS</span>
+            <strong className="twin-gauge__score-demon">
+              리스크 {riskPct}
+            </strong>
+          </span>
+        </div>
+        <div
+          className="twin-gauge__bar"
+          role="img"
+          aria-label={`기회 ${chancePct}퍼센트, 리스크 ${riskPct}퍼센트`}
+        >
+          <span
+            className="twin-gauge__fill twin-gauge__fill--angel"
+            style={{ width: `${chancePct}%` }}
+          />
+          <span
+            className="twin-gauge__fill twin-gauge__fill--demon"
+            style={{ width: `${riskPct}%` }}
+          />
+        </div>
+        <p className="twin-gauge__caption">
+          천사 와와와 악마 와와의 지표 6개를 합산한 오늘의 기울기예요.
+        </p>
+      </section>
 
-      <CommentaryPanel
-        side="demon"
-        title="악마 와와 · 리스크·주의점"
-        tagline="같은 카드에서 리스크와 빈틈, 조심할 지점을 짚어요."
-        spread={spread}
-        cards={cards}
-        focalQuote={focalDemon}
-        meters={[
-          { label: labels.demon[0], value: scores.demon.a },
-          { label: labels.demon[1], value: scores.demon.b },
-          { label: labels.demon[2], value: scores.demon.c },
-        ]}
-        delay={0.18}
-      />
+      <div className="twin-commentary__grid">
+        <CommentaryPanel
+          side="angel"
+          title="천사 와와 · 강점·기회"
+          tagline="같은 카드에서 강점과 기회, 열려 있는 쪽을 먼저 읽어요."
+          spread={spread}
+          cards={cards}
+          focalQuote={focalAngel}
+          meters={angelMeters}
+          delay={0.05}
+        />
+
+        <CommentaryPanel
+          side="demon"
+          title="악마 와와 · 리스크·주의점"
+          tagline="같은 카드에서 리스크와 빈틈, 조심할 지점을 짚어요."
+          spread={spread}
+          cards={cards}
+          focalQuote={focalDemon}
+          meters={demonMeters}
+          delay={0.18}
+        />
+      </div>
+
+      <p className="twin-action">
+        <span className="twin-action__badge">🐕 행동 한 줄</span>
+        <span className="twin-action__text">{actionLine}</span>
+      </p>
     </div>
   );
 }
@@ -72,6 +129,21 @@ export function TwinCommentary({
 interface PanelMeter {
   label: string;
   value: number;
+}
+
+function topMeter(meters: PanelMeter[]): PanelMeter {
+  return meters.reduce((best, m) => (m.value > best.value ? m : best), meters[0]);
+}
+
+function buildActionLine(
+  chancePct: number,
+  topAngel: string,
+  topDemon: string
+): string {
+  if (chancePct >= 50) {
+    return `오늘은 '${topAngel}'을 앞세워 움직이되, '${topDemon}'만 한 번 더 확인하고 결정하세요.`;
+  }
+  return `먼저 '${topDemon}'부터 정리하고, '${topAngel}'은 서두르지 말고 천천히 꺼내세요.`;
 }
 
 function CommentaryPanel({
@@ -95,7 +167,7 @@ function CommentaryPanel({
 }) {
   return (
     <motion.article
-      className={`commentary commentary--${side}`}
+      className={`commentary commentary--${side} y2k-window`}
       initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.55, delay, ease: [0.2, 0.7, 0.2, 1] }}
