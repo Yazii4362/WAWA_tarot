@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://yazii4362.github.io/WAWA_tarot/sitemap.xml
+Sitemap: https://wawa-tarot.vercel.app/sitemap.xml
