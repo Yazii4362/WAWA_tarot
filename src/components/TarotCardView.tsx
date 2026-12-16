@@ -17,6 +17,9 @@ const SIZES: Record<NonNullable<TarotCardViewProps["size"]>, { w: number; h: num
   lg: { w: 200, h: 320 },
 };
 
+const CARD_SHADOW =
+  "0 8px 24px rgba(15, 23, 42, 0.12), 0 1px 3px rgba(15, 23, 42, 0.08), 0 0 0 1px #E2E8F0";
+
 export function TarotCardView({
   drawn,
   revealed,
@@ -43,18 +46,12 @@ export function TarotCardView({
       initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay, duration: 0.45, ease: "easeOut" }}
-      whileHover={
-        interactive
-          ? {
-              y: -8,
-              filter: "drop-shadow(0 0 24px rgba(245, 211, 106, 0.55))",
-            }
-          : undefined
-      }
+      whileHover={interactive ? { y: -8 } : undefined}
       whileTap={interactive ? { scale: 0.97 } : undefined}
       style={{
-        width: dim.w,
-        height: dim.h,
+        width: `var(--card-w, ${dim.w}px)`,
+        height: `var(--card-h, ${dim.h}px)`,
+        aspectRatio: "var(--card-ratio, auto)",
         perspective: 1400,
         background: "transparent",
         padding: 0,
@@ -79,10 +76,9 @@ export function TarotCardView({
             inset: 0,
             backfaceVisibility: "hidden",
             WebkitBackfaceVisibility: "hidden",
-            borderRadius: 6,
+            borderRadius: 12,
             overflow: "hidden",
-            boxShadow:
-              "4px 4px 0 rgba(18, 42, 69, 0.42), 0 0 0 2px #1A3A5C",
+            boxShadow: CARD_SHADOW,
           }}
         >
           <CardBack />
@@ -95,11 +91,10 @@ export function TarotCardView({
             backfaceVisibility: "hidden",
             WebkitBackfaceVisibility: "hidden",
             transform: `rotateY(180deg) ${reversed ? "rotate(180deg)" : ""}`,
-            borderRadius: 6,
+            borderRadius: 12,
             overflow: "hidden",
-            background: "#FAFDFE",
-            boxShadow:
-              "5px 5px 0 rgba(18, 42, 69, 0.42), 0 0 0 2px #1A3A5C",
+            background: "#F8FAFC",
+            boxShadow: CARD_SHADOW,
           }}
         >
           {drawn && (

@@ -106,7 +106,7 @@ export function Category() {
   return (
     <div className={`category category--${category.accent}`}>
       <motion.section
-        className="category__hero lp-cut"
+        className="category__hero"
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, ease: "easeOut" }}
@@ -250,18 +250,7 @@ export function Category() {
         </div>
       </section>
 
-      <section className="category__cta y2k-window" aria-label="리딩 시작">
-        <div className="y2k-window__bar">
-          <span className="y2k-window__app" aria-hidden="true">
-            🔮
-          </span>
-          <span className="y2k-window__name">wawa_reading.exe</span>
-          <span className="y2k-window__controls" aria-hidden="true">
-            <i />
-            <i />
-            <i />
-          </span>
-        </div>
+      <section className="category__cta" aria-label="리딩 시작">
         <div className="category__cta-body">
           <p>
             <strong>{category.name}</strong> 질문을 골랐다면, 이제 카드 한 장을

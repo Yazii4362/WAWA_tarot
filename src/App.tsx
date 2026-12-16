@@ -1,4 +1,4 @@
-import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { BrowserRouter, Link, Route, Routes } from "react-router-dom";
 import { Layout } from "./components/Layout";
 import { Home } from "./pages/Home";
 import { Reading } from "./pages/Reading";
@@ -9,8 +9,7 @@ import { Privacy } from "./pages/Privacy";
 import { Terms } from "./pages/Terms";
 import { Contact } from "./pages/Contact";
 import { useSeo } from "./utils/seo";
-import "./App.css";
-import "./puppyred.css";
+import "./styles.css";
 
 function App() {
   return (
@@ -43,9 +42,15 @@ function NotFound() {
   });
 
   return (
-    <div className="center-text" style={{ padding: 60 }}>
+    <div className="not-found">
+      <span className="not-found__emoji" aria-hidden="true">
+        🐕
+      </span>
       <h2>존재하지 않는 페이지입니다</h2>
-      <p style={{ marginTop: 8 }}>홈으로 돌아가 다시 시작해 보세요.</p>
+      <p>홈으로 돌아가 다시 시작해 보세요.</p>
+      <Link to="/" className="btn btn-primary">
+        홈으로 돌아가기
+      </Link>
     </div>
   );
 }

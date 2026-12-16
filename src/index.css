@@ -1,170 +1,93 @@
 /* ============================================================
-   WAWATAROT — index.css  (Y2K Sky Edition · React port)
-   2005~2008 일본 Flash 치와와 팬사이트 + 툼레이더 로우폴리 3D 하늘
-   "카드가 보여준 만큼만 말하겠습니다."
-   공통 변수 · Reset · Typography · 하늘·구름 배경
+   WAWA TAROT — index.css
+   청월당 스타일 · 모바일 퍼스트(480px) 순백 에디토리얼
+   Pretendard Variable 단일 산세리프 체계
    ============================================================ */
 
-/* ── Pretendard Variable — 본문 ── */
 @import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css");
 
-/* ── DungGeunMo — 제목 (둥근모) ── */
-@font-face {
-  font-family: "DungGeunMo";
-  src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_six@1.2/DungGeunMo.woff")
-    format("woff");
-  font-weight: normal;
-  font-style: normal;
-  font-display: swap;
-}
-
-/* ── NeoDunggeunmoPro — 배지·라벨 픽셀 포인트 (네오둥근모) ── */
-@font-face {
-  font-family: "NeoDunggeunmoPro";
-  src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2302@1.0/NeoDunggeunmoPro-Regular.woff2")
-    format("woff2");
-  font-weight: normal;
-  font-style: normal;
-  font-display: swap;
-}
-
 :root {
-  /* ── Brand Colors (Wawatarot · Puppy Red Pixel Sky Edition) ──
-     퍼피레드 픽셀 하늘(#72CEDE~#9EE2EE) + Y2K 윈도우 화이트 패널
-     변수명은 호환을 위해 유지하되 값만 퍼피레드 톤으로 교체 */
-  --c-lavender: #1799c8; /* 스카이 딥 (메인 강조) */
-  --c-lavender-deep: #0f86b4; /* primary 틸 블루 */
-  --c-lavender-pale: #d8f4fb; /* 맑은 하늘 */
-  --c-pink: #ff7dbb; /* 핫 핑크 */
-  --c-pink-deep: #ff5fae;
-  --c-pink-pale: #ffe4f2;
-  --c-violet: #123a52; /* 짙은 틸 네이비 (텍스트) */
-  --c-violet-mid: #2f6078;
-  --c-mint: #effbff; /* 구름색 */
-  --c-mint-deep: #72cede; /* 퍼피레드 하늘 */
-  --c-gold: #ffb347; /* 치와와 털색 (포인트 오렌지) */
+  /* ── Surface ── */
+  --bg: #ffffff;
+  --bg-outer: #f8fafc;
+  --bg-sub: #f8fafc;
+  --bg-muted: #f1f5f9;
 
-  /* ── Wawa Puppy Red Aliases — 의미적 변수 ── */
-  --color-bg: #8fdde9;
-  --color-surface: #ffffff;
-  --color-sky: #8fdde9;
-  --color-sky-mid: #72cede;
-  --color-sky-deep: #1799c8;
-  --color-cloud: #effbff;
-  --color-primary: #1799c8;
-  --color-accent: #ffb347; /* 치와와 털색 */
-  --color-pink: #ff7dbb;
-  --color-purple: #8f6fe8;
-  --color-text: #123a52;
-  --color-muted: #5d8a9f;
+  /* ── Ink ── */
+  --ink: #0f172a;
+  --ink-2: #334155;
+  --muted: #64748b;
+  --faint: #94a3b8;
 
-  /* ── Legacy aliases — 기존 코드(brand-mark 등)가 참조하는 변수명 호환 ── */
-  --c-coral: var(--color-sky-deep); /* 메인 강조 = 스카이 딥 */
-  --c-coral-deep: var(--color-primary);
-  --c-rose: var(--color-pink);
-  --c-rose-deep: var(--color-pink); /* 핫핑크 */
-  --c-blush: var(--color-cloud);
-  --c-cream: #fff7e6;
-  --c-apricot: var(--color-accent);
-  --c-wine: var(--color-text); /* 어두운 그림자 자리 = 네이비 */
-  --c-wine-mid: var(--color-primary);
-  --c-ink: var(--color-text);
-  --c-honey: var(--color-accent);
+  /* ── Line & Shadow ── */
+  --line: #e2e8f0;
+  --line-soft: #f1f5f9;
+  --shadow-card: 0 4px 16px rgba(15, 23, 42, 0.05);
+  --shadow-float: 0 12px 32px rgba(15, 23, 42, 0.12);
+  --shadow-tabbar: 0 10px 30px rgba(15, 23, 42, 0.14), 0 2px 6px rgba(15, 23, 42, 0.05);
 
-  /* ── Backgrounds (라이트 모드) ── */
-  --c-bg: #8fdde9;
-  --c-bg-2: #a9e6ef;
-  --c-bg-card: #ffffff;
-  --c-bg-section: #effbff;
-  --c-surface: rgba(255, 255, 255, 0.78);
-  --c-surface-2: rgba(239, 251, 255, 0.88);
-  --c-glass: rgba(255, 255, 255, 0.82);
-  --c-glass-strong: rgba(255, 255, 255, 0.94);
-  --c-glass-border: rgba(23, 153, 200, 0.25);
+  /* ── Angel (강점·기회) — Sky Blue ── */
+  --angel-bg: #eff6ff;
+  --angel-line: #dbeafe;
+  --angel: #0284c7;
+  --angel-deep: #0369a1;
 
-  /* ── Text (딥 틸 네이비) ── */
-  --c-text: #123a52;
-  --c-text-sub: #2f5f76;
-  --c-text-muted: #5d8a9f;
-  --c-text-dim: #1799c8;
+  /* ── Demon (리스크·주의점) — Rose Pink ── */
+  --demon-bg: #fff1f2;
+  --demon-line: #ffe4e6;
+  --demon: #e11d48;
+  --demon-deep: #be123c;
 
-  /* ── Borders ── */
-  --c-border: rgba(23, 153, 200, 0.28);
-  --c-border-strong: rgba(15, 134, 180, 0.55);
+  /* ── Accent ── */
+  --accent: #0284c7;
+  --accent-soft: #f0f9ff;
+  --warm: #f59e0b;
 
-  /* ── Glows / Shadows (윈도우 팝) ── */
-  --glow-lavender: 0 0 40px rgba(23, 153, 200, 0.35);
-  --glow-pink: 0 0 40px rgba(255, 125, 187, 0.35);
-  --glow-mint: 0 0 30px rgba(255, 179, 71, 0.4);
-  --shadow-float:
-    0 20px 48px rgba(15, 86, 110, 0.22), 0 4px 14px rgba(18, 58, 82, 0.16);
-  --shadow-card:
-    0 0 0 1px rgba(15, 86, 110, 0.12), 5px 5px 0 rgba(15, 86, 110, 0.18),
-    0 14px 32px rgba(15, 86, 110, 0.16);
+  /* ── Radius ── */
+  --radius-xs: 8px;
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
+  --radius-full: 999px;
 
-  /* ── Typography (Pretendard 본문 · DungGeunMo 픽셀 포인트) ── */
-  --font-brand: "DungGeunMo", "NeoDunggeunmoPro", "Pretendard Variable",
-    system-ui, sans-serif;
-  --font-display: "Pretendard Variable", "Pretendard", system-ui, sans-serif;
-  --font-pixel: "NeoDunggeunmoPro", "DungGeunMo", "Pretendard Variable",
-    system-ui, sans-serif;
-  --font-serif: "Pretendard Variable", "Pretendard", system-ui, sans-serif;
-  --font-sans: "Pretendard Variable", "Pretendard", system-ui, sans-serif;
-  /* 로고 타이틀 — 픽셀 둥근모 */
-  --font-condensed: "DungGeunMo", "NeoDunggeunmoPro", "Pretendard Variable",
-    system-ui, sans-serif;
-
-  --fs-xs: 11px;
+  /* ── Type ── */
+  --font-sans: "Pretendard Variable", "Pretendard", -apple-system,
+    BlinkMacSystemFont, system-ui, sans-serif;
+  --fs-xs: 12px;
   --fs-sm: 14px;
   --fs-base: 16px;
-  --fs-md: 18px;
-  --fs-lg: 22px;
-  --fs-xl: 28px;
-  --fs-2xl: 36px;
-  --fs-3xl: 48px;
-  --fs-4xl: 64px;
+  --fs-md: 17px;
+  --fs-lg: 20px;
+  --fs-xl: 24px;
+  --fs-2xl: 28px;
+  --fs-3xl: 34px;
 
-  --lh-tight: 1.2;
-  --lh-snug: 1.4;
-  --lh-normal: 1.65;
-  --lh-loose: 1.9;
+  /* ── Layout ── */
+  --header-h: 56px;
+  --col-w: 480px;
 
-  /* ── Spacing ── */
-  --sp-1: 4px;
-  --sp-2: 8px;
-  --sp-3: 12px;
-  --sp-4: 16px;
-  --sp-5: 20px;
-  --sp-6: 24px;
-  --sp-8: 32px;
-  --sp-10: 40px;
-  --sp-12: 48px;
-  --sp-16: 64px;
-  --sp-20: 80px;
+  /* ── Legacy aliases (inline style 참조 호환) ── */
+  --c-text-muted: var(--muted);
+  --c-text-sub: var(--ink-2);
+  --c-text: var(--ink);
+  --color-primary: var(--accent);
 
-  /* ── Radius (Jelly: 둥글둥글) ── */
-  --r-sm: 8px;
-  --r-md: 16px;
-  --r-lg: 24px;
-  --r-xl: 32px;
-  --r-2xl: 48px;
-  --r-full: 9999px;
-
-  /* ── Transitions ── */
   --t-fast: 150ms ease;
-  --t-base: 280ms ease;
-  --t-slow: 500ms cubic-bezier(0.23, 1, 0.32, 1);
+  --t-base: 220ms ease;
 
   font-family: var(--font-sans);
   font-size: var(--fs-base);
-  line-height: var(--lh-normal);
-  color: var(--c-text);
+  line-height: 1.65;
+  color: var(--ink);
   color-scheme: light;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
 }
 
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
@@ -177,25 +100,24 @@ body,
 html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
+  background: var(--bg-outer);
 }
 
 body {
   min-height: 100svh;
-  /* 퍼피레드 픽셀 하늘과 이어지는 그라데이션 (#72CEDE ~ #9EE2EE) */
-  background: linear-gradient(180deg, #72cede 0%, #85d8e6 46%, #9ee2ee 100%);
-  background-attachment: fixed;
-  color: var(--c-text);
+  background: var(--bg-outer);
+  color: var(--ink);
   overflow-x: hidden;
   word-break: keep-all;
   overflow-wrap: break-word;
+  -webkit-tap-highlight-color: transparent;
 }
 
 #root {
   position: relative;
-  z-index: 1;
+  min-height: 100svh;
   display: flex;
   flex-direction: column;
-  min-height: 100svh;
 }
 
 h1,
@@ -204,33 +126,33 @@ h3,
 h4,
 h5,
 h6 {
-  font-family: var(--font-display);
+  font-family: var(--font-sans);
   font-weight: 800;
-  line-height: 1.3;
-  color: var(--c-text);
+  line-height: 1.28;
+  letter-spacing: -0.03em;
+  color: var(--ink);
   margin: 0;
-  letter-spacing: -0.02em;
   word-break: keep-all;
   overflow-wrap: break-word;
 }
 
 h1 {
-  font-size: clamp(var(--fs-2xl), 4vw, var(--fs-3xl));
-  letter-spacing: -0.03em;
+  font-size: clamp(26px, 6vw, var(--fs-2xl));
 }
 
 h2 {
-  font-size: clamp(var(--fs-xl), 3vw, var(--fs-2xl));
+  font-size: clamp(20px, 4.6vw, 22px);
 }
 
 h3 {
-  font-size: var(--fs-lg);
+  font-size: var(--fs-md);
+  font-weight: 700;
 }
 
 p {
   margin: 0;
-  line-height: 1.78;
-  color: var(--c-text-sub);
+  line-height: 1.75;
+  color: var(--ink-2);
   word-break: keep-all;
   overflow-wrap: break-word;
 }
@@ -271,7 +193,9 @@ button {
   border: none;
   background: none;
   font-family: inherit;
+  font-size: inherit;
   color: inherit;
+  -webkit-tap-highlight-color: transparent;
 }
 
 input,
@@ -282,27 +206,35 @@ select {
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-primary);
-  outline-offset: 3px;
-  border-radius: var(--r-sm);
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: var(--radius-xs);
 }
 
 ::selection {
-  background: rgba(23, 153, 200, 0.3);
-  color: var(--c-text);
+  background: rgba(2, 132, 199, 0.18);
+  color: var(--ink);
 }
 
 ::-webkit-scrollbar {
-  width: 10px;
+  width: 8px;
+  height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: var(--color-cloud);
+  background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: #72cede;
-  border-radius: var(--r-full);
-  border: 2px solid var(--color-cloud);
+  background: #cbd5e1;
+  border-radius: var(--radius-full);
 }
-::-webkit-scrollbar-thumb:hover {
-  background: var(--color-primary);
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

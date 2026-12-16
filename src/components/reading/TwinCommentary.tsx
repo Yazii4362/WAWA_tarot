@@ -167,7 +167,7 @@ function CommentaryPanel({
 }) {
   return (
     <motion.article
-      className={`commentary commentary--${side} y2k-window`}
+      className={`commentary commentary--${side}`}
       initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.55, delay, ease: [0.2, 0.7, 0.2, 1] }}
