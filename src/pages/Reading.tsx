@@ -12,6 +12,7 @@ import { PickStage } from "../components/reading/PickStage";
 import { SpreadBoard } from "../components/reading/SpreadBoard";
 import { ReadingResult } from "../components/reading/ReadingResult";
 import type { Phase } from "../components/reading/types";
+import { useSeo } from "../utils/seo";
 
 const ONE_CARD_SPREAD = spreads.find((s) => s.id === "one-card") ?? spreads[0];
 
@@ -44,6 +45,21 @@ export function Reading() {
     if (spreadId) return getSpread(spreadId);
     return ONE_CARD_SPREAD;
   }, [category, spreadId]);
+
+  useSeo({
+    title: spread
+      ? `${spread.name} 타로 리딩 · 와와타로`
+      : "존재하지 않는 스프레드 · 와와타로",
+    description: spread
+      ? `${spread.description} 질문을 고르고 카드를 뽑아 천사와와와 악마와와의 해석을 받아보세요.`
+      : "찾으시는 타로 스프레드가 없습니다. 와와타로 홈에서 다시 시작해 보세요.",
+    path: spread
+      ? spreadId
+        ? `/reading/${spread.id}`
+        : "/reading"
+      : "/reading",
+    noindex: !spread,
+  });
 
   const [phase, setPhase] = useState<Phase>("ask");
   const [question, setQuestion] = useState(presetQuestion?.label ?? "");

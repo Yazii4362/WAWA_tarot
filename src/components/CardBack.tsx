@@ -8,7 +8,7 @@ interface CardBackProps {
 export function CardBack({ className }: CardBackProps) {
   return (
     <img
-      src="/images/wawa/card-back.webp"
+      src={`${import.meta.env.BASE_URL}images/wawa/card-back.webp`}
       alt="와와타로 카드 뒷면"
       className={className}
       role="img"

@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import type { SpreadDefinition } from "../../data/spreads";
 import type { DrawnCard } from "../../utils/tarot";
 import { TwinCommentary } from "./TwinCommentary";
+import { AdSlot } from "../AdSlot";
 
 /**
  * 결과 페이지 본체.
@@ -49,6 +50,9 @@ export function ReadingResult({
         onReshuffle={onReshuffle}
         onReset={onReset}
       />
+
+      {/* 애드센스/애드핏 승인 후 환경변수만 설정하면 결과 하단에 광고가 붙는다 */}
+      <AdSlot slotId="reading-result" />
     </motion.section>
   );
 }
@@ -146,7 +150,7 @@ function ResultCta({
           aria-label="결과 공유하기"
         >
           <img
-            src="/images/ui/btn-share.webp"
+            src={`${import.meta.env.BASE_URL}images/ui/btn-share.webp`}
             alt=""
             draggable={false}
             width={220}
@@ -160,7 +164,7 @@ function ResultCta({
           aria-label="다시 뽑기 — 다른 질문으로"
         >
           <img
-            src="/images/ui/btn-again.webp"
+            src={`${import.meta.env.BASE_URL}images/ui/btn-again.webp`}
             alt=""
             draggable={false}
             width={220}

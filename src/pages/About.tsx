@@ -1,8 +1,16 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { WawaMascot } from "../components/WawaMascot";
+import { useSeo } from "../utils/seo";
 
 export function About() {
+  useSeo({
+    title: "와와 소개 · 와와타로",
+    description:
+      "와와타로의 천사와와와 악마와와를 소개합니다. 78장 라이더 웨이트 타로로 지금 당신의 상황을 읽는 두 가지 시선, 같은 카드도 다르게 읽는 이유를 확인하세요.",
+    path: "/about",
+  });
+
   return (
     <div className="about">
       {/* === Hero === */}
@@ -182,7 +190,7 @@ export function About() {
         viewport={{ once: true, amount: 0.4 }}
         transition={{ duration: 0.6, ease: "easeOut" }}
       >
-        <Link to="/reading/one" className="btn btn-primary">
+        <Link to="/reading/one-card" className="btn btn-primary">
           🐕 와와에게 카드 한 장 받기
         </Link>
       </motion.div>

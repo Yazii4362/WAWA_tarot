@@ -820,6 +820,8 @@ const minorTexts: Record<Suit, MinorText[]> = {
 
 const SUITS: Suit[] = ["wands", "cups", "swords", "pentacles"];
 
+const IMAGE_BASE = `${import.meta.env.BASE_URL}images`;
+
 const majorPngNumbers = new Set([0, 1, 2, 3, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]);
 
 const majorCards: TarotCard[] = majorTexts.map((t, i) => {
@@ -829,7 +831,7 @@ const majorCards: TarotCard[] = majorTexts.map((t, i) => {
     id: `major_${pad(i)}`,
     arcana: "major" as const,
     number: i,
-    image: `/images/major/major_${pad(i)}.${ext}`,
+    image: `${IMAGE_BASE}/major/major_${pad(i)}.${ext}`,
   };
 });
 
@@ -842,7 +844,7 @@ const minorCards: TarotCard[] = SUITS.flatMap((suit) =>
       arcana: "minor",
       suit,
       number: num,
-      image: `/images/minor/${suit}_${pad(num)}.jpg`,
+      image: `${IMAGE_BASE}/minor/${suit}_${pad(num)}.jpg`,
     };
   })
 );

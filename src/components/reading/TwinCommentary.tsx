@@ -145,8 +145,8 @@ function CommentaryPanel({
 /* ───────── Avatar ───────── */
 
 const AVATAR_SRC: Record<"angel" | "demon", string> = {
-  angel: "/images/wawa/angel.webp",
-  demon: "/images/wawa/devil.webp",
+  angel: `${import.meta.env.BASE_URL}images/wawa/angel.webp`,
+  demon: `${import.meta.env.BASE_URL}images/wawa/devil.webp`,
 };
 
 const AVATAR_ALT: Record<"angel" | "demon", string> = {

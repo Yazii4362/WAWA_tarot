@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { WawaLogoMark } from "../components/WawaLogoMark";
 import { WawaMascot } from "../components/WawaMascot";
 import { categories } from "../data/categories";
+import { DEFAULT_DESCRIPTION, DEFAULT_TITLE, useSeo } from "../utils/seo";
 
 /**
  * Home — 와와타로 랜딩
@@ -10,6 +11,12 @@ import { categories } from "../data/categories";
  *  └ Categories  : 4개 카테고리 카드 — 메인에서 바로 질문 고르기
  */
 export function Home() {
+  useSeo({
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
+    path: "/",
+  });
+
   return (
     <div>
       <HeroSection />

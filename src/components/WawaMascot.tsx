@@ -7,10 +7,12 @@ interface WawaMascotProps {
   shadow?: boolean;
 }
 
+const IMAGE_BASE = `${import.meta.env.BASE_URL}images/wawa`;
+
 const SRC: Record<WawaMascotMode, string> = {
-  pair: "/images/wawa/wawa-pair.webp",
-  angel: "/images/wawa/wawa-angel.webp",
-  demon: "/images/wawa/wawa-demon.webp",
+  pair: `${IMAGE_BASE}/wawa-pair.webp`,
+  angel: `${IMAGE_BASE}/wawa-angel.webp`,
+  demon: `${IMAGE_BASE}/wawa-demon.webp`,
 };
 
 const ALT: Record<WawaMascotMode, string> = {

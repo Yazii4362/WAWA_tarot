@@ -60,6 +60,12 @@ export function Layout() {
                 <span className="nav__text">{c.name}</span>
               </NavLink>
             ))}
+            <NavLink to="/guide" className="nav__link nav__link--guide">
+              <span className="nav__emoji" aria-hidden="true">
+                📖
+              </span>
+              <span className="nav__text">타로 가이드</span>
+            </NavLink>
             <NavLink to="/about" className="nav__link nav__link--about">
               <span className="nav__emoji" aria-hidden="true">
                 ❔
@@ -75,6 +81,13 @@ export function Layout() {
       </main>
 
       <footer className="app-footer">
+        <nav className="app-footer__links" aria-label="사이트 안내">
+          <Link to="/guide">타로 가이드</Link>
+          <Link to="/about">와와 소개</Link>
+          <Link to="/privacy">개인정보처리방침</Link>
+          <Link to="/terms">이용약관</Link>
+          <Link to="/contact">문의하기</Link>
+        </nav>
         <p>
           WAWATAROT · 카드가 보여준 만큼만 말하겠습니다 · ⓒ{" "}
           {new Date().getFullYear()}

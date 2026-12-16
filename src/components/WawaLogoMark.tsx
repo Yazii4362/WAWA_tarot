@@ -13,7 +13,7 @@ interface WawaLogoMarkProps {
 export function WawaLogoMark({ className, size = 36 }: WawaLogoMarkProps) {
   return (
     <img
-      src="/images/wawa/angel.webp"
+      src={`${import.meta.env.BASE_URL}images/wawa/angel.webp`}
       alt=""
       className={className}
       role="img"
