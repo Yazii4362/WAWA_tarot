@@ -18,12 +18,16 @@ export interface SeoOptions {
   noindex?: boolean;
 }
 
-/** 경로를 canonical 절대 URL로 변환한다. */
+/**
+ * 경로를 canonical 절대 URL로 변환한다.
+ * GitHub Pages 가 디렉터리 라우트(/guide → /guide/)로 리다이렉트하므로
+ * 루트를 제외한 경로는 끝 슬래시를 붙여 실제 서빙 URL과 맞춘다.
+ */
 export function canonicalUrl(path?: string): string {
   let clean = (path ?? "/").split("#")[0].split("?")[0].trim();
   if (!clean.startsWith("/")) clean = `/${clean}`;
-  if (clean.length > 1) clean = clean.replace(/\/+$/, "");
-  return clean === "/" ? `${SITE_URL}/` : `${SITE_URL}${clean}`;
+  clean = clean.replace(/\/+$/, "");
+  return clean === "" ? `${SITE_URL}/` : `${SITE_URL}${clean}/`;
 }
 
 function upsertMeta(

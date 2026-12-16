@@ -185,8 +185,11 @@ if (!existsSync(indexFile)) {
 
 const template = readFileSync(indexFile, "utf8");
 
-// NaN 체크: URL 망가짐 방지
-const normalizeUrl = (p) => (p === "/" ? `${SITE}/` : `${SITE}/${p.replace(/^\/+|\/+$/g, "")}`);
+// GitHub Pages 가 디렉터리 라우트를 끝 슬래시 URL로 서빙하므로 canonical 도 맞춘다.
+const normalizeUrl = (p) => {
+  const clean = String(p).replace(/^\/+|\/+$/g, "");
+  return clean === "" ? `${SITE}/` : `${SITE}/${clean}/`;
+};
 
 for (const route of ROUTES) {
   const url = normalizeUrl(route.path);
