@@ -41,7 +41,9 @@ export function PickStage({
           <strong>{pickedIdx.length}</strong>
           <span>/</span>
           <strong>{targetCount}</strong>
-          <span style={{ marginLeft: 6 }}>장 — 와와는 재촉하지 않아요</span>
+          <span style={{ marginLeft: 6 }}>
+            장 — 메이저 22장 핵심 덱에서 고르는 중
+          </span>
         </p>
       </div>
 
@@ -67,10 +69,10 @@ export function PickStage({
                   ["--pick-base-transform" as string]: baseTransform,
                 } as React.CSSProperties
               }
-              initial={{ opacity: 0, scale: 0.6 }}
-              animate={{ opacity: 1, scale: 1 }}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
               transition={{
-                duration: 0.5,
+                duration: 0.45,
                 delay: i * 0.05,
                 ease: "easeOut",
               }}

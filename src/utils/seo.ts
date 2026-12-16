@@ -3,9 +3,9 @@ import { useEffect } from "react";
 /** 서비스의 배포 기준 URL (GitHub Pages 서브패스 포함, 끝 슬래시 없음) */
 export const SITE_URL = "https://yazii4362.github.io/WAWA_tarot";
 export const SITE_NAME = "와와타로";
-export const DEFAULT_TITLE = "와와타로 · 카드가 보여준 만큼만 말하겠습니다";
+export const DEFAULT_TITLE = "와와타로 · 한 장의 카드, 천사와 악마의 두 시선";
 export const DEFAULT_DESCRIPTION =
-  "와와타로 — 카드가 보여준 만큼만 말하겠습니다. 까칠하지만 통찰력 있는 치와와가 펼치는 타로 리딩.";
+  "와와타로 — 메이저 22장 핵심 덱으로 한 장의 카드를 천사 와와(강점·기회)와 악마 와와(리스크·주의점)의 두 시선으로 읽어 주는 타로 리딩.";
 
 export interface SeoOptions {
   /** 브라우저 탭 제목 (문자열 그대로 사용) */

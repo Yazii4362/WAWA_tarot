@@ -13,8 +13,8 @@ import { getVoice } from "../../data/voiceTexts";
  *  │  픽셀 메터 ×3  │  │  픽셀 메터 ×3  │
  *  └────────────────┘  └────────────────┘
  *
- * - 카드 갯수에 상관 없이(1/3/5) 카드별 voice 를 한 줄씩 풀어 보여준다.
- * - 메터 점수는 카드 정/역 비율 + 슈트 분포로 결정 (deterministic).
+ * - 메이저 22장 핵심 덱 기준. 카드 갯수에 상관 없이(1/3/5) 카드별 voice 를 한 줄씩 풀어 보여준다.
+ * - 메터 점수는 메이저 22장의 정/역 비율과 카드 번호 흐름으로 결정 (deterministic).
  * - 데스크톱: 좌우 2컬럼 / 모바일: 천사 위, 악마 아래로 스택.
  */
 export function TwinCommentary({
@@ -36,8 +36,8 @@ export function TwinCommentary({
     <div className="twin-commentary">
       <CommentaryPanel
         side="angel"
-        title="천사와와의 해석"
-        tagline="희망과 가능성을 이야기해줄게!"
+        title="천사 와와 · 강점·기회"
+        tagline="같은 카드에서 강점과 기회, 열려 있는 쪽을 먼저 읽어요."
         spread={spread}
         cards={cards}
         focalQuote={focalAngel}
@@ -51,8 +51,8 @@ export function TwinCommentary({
 
       <CommentaryPanel
         side="demon"
-        title="악마와와의 현실 조언"
-        tagline="현실을 직시하게 도와줄게!"
+        title="악마 와와 · 리스크·주의점"
+        tagline="같은 카드에서 리스크와 빈틈, 조심할 지점을 짚어요."
         spread={spread}
         cards={cards}
         focalQuote={focalDemon}
@@ -233,32 +233,34 @@ function buildTwinScores(cards: DrawnCard[]): TwinScores {
   const total = Math.max(1, cards.length);
   const upright = cards.filter((c) => !c.reversed).length;
   const ratio = upright / total;
+  const reversedRatio = 1 - ratio;
 
-  const cnt = (prefix: string) =>
-    cards.filter((c) => c.card.id.startsWith(prefix)).length;
-  const major = cnt("major_");
-  const cups = cnt("cups_");
-  const wands = cnt("wands_");
-  const swords = cnt("swords_");
-  const pentacles = cnt("pentacles_");
+  const nums = cards.map((c) => c.card.number);
+  const avg = nums.reduce((sum, n) => sum + n, 0) / total;
+  const has = (targets: number[]) => nums.some((n) => targets.includes(n));
 
   const clamp = (v: number) => Math.max(1, Math.min(5, Math.round(v)));
 
-  // Angel
-  const possibility = clamp(2 + ratio * 3 + (major > 0 ? 0.5 : 0));
-  const flow = clamp(2 + cups * 0.8 + (major > 0 ? 0.6 : 0) + ratio * 1.4);
+  // 천사(강점·기회) — 정방향 비율과 카드 번호의 흐름으로 1~5 스코어
+  const possibility = clamp(2 + ratio * 2.1 + (avg >= 10 ? 0.4 : 0.2));
+  const flow = clamp(
+    2 +
+      ratio * 1.7 +
+      (has([0, 1, 3, 6, 10, 14, 17, 19, 20, 21]) ? 0.5 : 0.2)
+  );
   const timing = clamp(
-    2 + wands * 0.7 + (swords > 0 ? 0.4 : 0) + ratio * 1.2
+    2 + ratio * 1.5 + (avg % 4) * 0.12 + (reversedRatio < 0.5 ? 0.4 : 0.1)
   );
 
-  // Demon
-  const reversedRatio = 1 - ratio;
-  const risk = clamp(2 + reversedRatio * 2.5 + swords * 0.6);
+  // 악마(리스크·주의점) — 역방향 비율과 주의 카드 번호로 1~5 스코어
+  const risk = clamp(
+    2 + reversedRatio * 2.4 + (has([15, 16, 18]) && ratio > 0 ? 0.4 : 0)
+  );
   const emotionalCost = clamp(
-    2 + swords * 0.6 + reversedRatio * 1.8 + cups * 0.4
+    2 + reversedRatio * 1.8 + (has([6, 12, 13, 14]) ? 0.4 : 0)
   );
   const reality = clamp(
-    2 + pentacles * 0.7 + (major === 0 ? 0.6 : 0) + reversedRatio * 1.4
+    2 + reversedRatio * 1.4 + (has([4, 5, 7, 10, 16, 21]) ? 0.4 : 0)
   );
 
   return {

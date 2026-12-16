@@ -41,7 +41,7 @@ export function ReadingResult({
       <TwinCommentary spread={spread} cards={cards} />
 
       <p className="result-disclaimer">
-        ※ 와와는 점쟁이가 아닙니다. 카드를 읽어줄 뿐이에요. 결정은 결국 당신의 몫이에요.
+        ※ 와와는 점쟁이가 아닙니다. 메이저 22장 핵심 덱을 천사(강점·기회)와 악마(리스크·주의점)의 두 시선으로 읽어 줄 뿐이에요. 결정은 결국 당신의 몫이에요.
       </p>
 
       <ResultCta
@@ -68,12 +68,12 @@ function ResultIntro({
 }) {
   return (
     <header className="result-intro">
-      <span className="result-intro__eyebrow">🐕 와와의 한 마디</span>
+      <span className="result-intro__eyebrow">🐕 와와의 양면 리딩 · 천사 × 악마</span>
       <h2 className="result-intro__title">
         {question ? `"${question}"` : `"${spread.name}을 펼쳤어요"`}
       </h2>
       <span className="result-intro__meta">
-        {spread.name} · {spread.subtitle} · {spread.count}장
+        {spread.name} · {spread.subtitle} · {spread.count}장 · 메이저 22장 핵심 덱
       </span>
     </header>
   );

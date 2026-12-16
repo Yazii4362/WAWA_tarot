@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
-import { CloudField } from "./CloudField";
 import { WawaLogoMark } from "./WawaLogoMark";
 import { categories } from "../data/categories";
 
@@ -23,7 +22,15 @@ export function Layout() {
 
   return (
     <div className="app-shell">
-      <CloudField count={7} />
+      <div className="app-bg" aria-hidden="true">
+        <div
+          className="app-bg__pixels"
+          style={{
+            backgroundImage: `url(${import.meta.env.BASE_URL}images/wawa/bg-puppyred.png)`,
+          }}
+        />
+        <div className="app-bg__glow" />
+      </div>
 
       <header className={`app-header ${scrolled ? "is-scrolled" : ""}`}>
         <div className="app-header__inner">
@@ -89,7 +96,7 @@ export function Layout() {
           <Link to="/contact">문의하기</Link>
         </nav>
         <p>
-          WAWATAROT · 카드가 보여준 만큼만 말하겠습니다 · ⓒ{" "}
+          WAWATAROT · 한 장의 카드, 천사와 악마의 두 시선 · ⓒ{" "}
           {new Date().getFullYear()}
         </p>
         <p style={{ fontSize: "var(--fs-xs)", opacity: 0.7, marginTop: 4 }}>

@@ -1,4 +1,4 @@
-import { tarotCards, type TarotCard } from "../data/tarotCards";
+import { majorArcana, type TarotCard } from "../data/tarotCards";
 import { getVoice } from "../data/voiceTexts";
 
 export interface DailyCard {
@@ -62,8 +62,8 @@ export function buildDailyCard(date: Date = new Date()): DailyCard {
   const dateKey = getKstDateKey(date);
   const seed = fnv1a(`wawa-daily::${dateKey}`);
 
-  const cardIdx = seed % tarotCards.length;
-  const card = tarotCards[cardIdx];
+  const cardIdx = seed % majorArcana.length;
+  const card = majorArcana[cardIdx];
   const reversed = ((seed >>> 7) & 1) === 1;
   const stars = rollStars(seed ^ 0xc0ffee, reversed);
   const message = getVoice(card, "angel", reversed);

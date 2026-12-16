@@ -21,7 +21,7 @@ export const spreads: SpreadDefinition[] = [
     name: "원 카드",
     subtitle: "One Card",
     description:
-      "오늘 하루 또는 지금 이 순간에 필요한 한 마디. 짧지만 깊은 한 장의 메시지를 받아 봅니다.",
+      "메이저 22장 핵심 덱에서 뽑은 카드 한 장. 오늘 하루 또는 지금 이 순간에 필요한 메시지를 천사 와와(강점·기회)와 악마 와와(리스크·주의점)의 두 시선으로 받아 봅니다.",
     count: 1,
     rows: [1],
     positions: [
@@ -38,7 +38,7 @@ export const spreads: SpreadDefinition[] = [
     name: "쓰리 카드",
     subtitle: "Past · Present · Future",
     description:
-      "과거의 흐름과 현재의 상태, 그리고 다가올 가능성을 세 장의 카드로 비추어 봅니다.",
+      "메이저 22장 핵심 덱에서 세 장을 뽑아 과거의 흐름과 현재의 상태, 다가올 가능성을 비추어 봅니다.",
     count: 3,
     rows: [3],
     positions: [
@@ -57,7 +57,7 @@ export const spreads: SpreadDefinition[] = [
     name: "러브 스프레드",
     subtitle: "You · Them · Us",
     description:
-      "두 사람의 마음과 관계의 흐름을 살피는 세 장의 리딩. 관계의 결을 부드럽게 들여다봅니다.",
+      "메이저 22장 핵심 덱으로 두 사람의 마음과 관계의 흐름을 살피는 세 장의 리딩. 관계의 결을 천사와 악마의 두 시선으로 들여다봅니다.",
     count: 3,
     rows: [3],
     positions: [
@@ -76,7 +76,7 @@ export const spreads: SpreadDefinition[] = [
     name: "파이브 카드",
     subtitle: "Cross of Insight",
     description:
-      "문제의 뿌리부터 가능한 결말까지, 다섯 가지 관점에서 상황을 입체적으로 풀어봅니다.",
+      "메이저 22장 핵심 덱으로 문제의 뿌리부터 가능한 결말까지, 다섯 가지 관점에서 상황을 입체적으로 풀어봅니다.",
     count: 5,
     rows: [5],
     positions: [

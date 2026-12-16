@@ -10,6 +10,7 @@ import { Terms } from "./pages/Terms";
 import { Contact } from "./pages/Contact";
 import { useSeo } from "./utils/seo";
 import "./App.css";
+import "./puppyred.css";
 
 function App() {
   return (

@@ -7,7 +7,7 @@ export function About() {
   useSeo({
     title: "와와 소개 · 와와타로",
     description:
-      "와와타로의 천사와와와 악마와와를 소개합니다. 78장 라이더 웨이트 타로로 지금 당신의 상황을 읽는 두 가지 시선, 같은 카드도 다르게 읽는 이유를 확인하세요.",
+      "와와타로의 천사 와와(강점·기회)와 악마 와와(리스크·주의점)를 소개합니다. 메이저 아르카나 22장 핵심 덱으로 같은 카드를 두 시선으로 읽는 이유를 확인하세요.",
     path: "/about",
   });
 
@@ -47,13 +47,14 @@ export function About() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.25, ease: "easeOut" }}
         >
-          와와타로는 78장의 라이더 웨이트 타로 카드로 지금 당신의 상황을
+          와와타로는 메이저 아르카나 22장 핵심 덱으로 지금 당신의 상황을
           읽습니다.
           <br />
-          듣기 좋은 말을 골라서 드리지 않습니다. 겁을 줘서 불안하게 만들지도
-          않습니다.
+          78장 전체 덱 대신 인생의 큰 흐름과 전환을 담은 22장만 골라, 한 장의
+          해석을 더 깊고 선명하게 전합니다.
           <br />
-          카드가 보여주는 것만, 정확히 그만큼만 이야기합니다.
+          듣기 좋은 말을 골라서 드리지 않습니다. 겁을 줘서 불안하게 만들지도
+          않습니다. 카드가 보여주는 것만, 정확히 그만큼만 이야기합니다.
         </motion.p>
       </section>
 
@@ -87,10 +88,11 @@ export function About() {
           <li>
             <span className="about-steps__num">03</span>
             <p>
-              그 다음에는 <strong>😇 천사와와</strong> 와{" "}
-              <strong>😈 악마와와</strong> 중에 오늘 누구에게 물어볼지 고릅니다.
+              뽑은 카드 한 장을 <strong>😇 천사 와와(강점·기회)</strong> 와{" "}
+              <strong>😈 악마 와와(리스크·주의점)</strong> 가 동시에, 정반대
+              시선으로 읽어 줍니다.
               <br />
-              같은 카드인데 누가 읽느냐에 따라 이야기가 달라집니다.
+              같은 카드인데 보는 시선에 따라 이야기가 달라집니다.
             </p>
           </li>
         </ol>
@@ -110,6 +112,8 @@ export function About() {
         </div>
         <p className="about-block__lead">
           와와타로에는 같은 카드를 읽는 <strong>두 가지 시선</strong>이 있습니다.
+          메이저 22장 핵심 덱에서 뽑은 카드 한 장을, 천사 와와와 악마 와와가
+          정반대 시선으로 함께 읽어 줍니다.
         </p>
 
         <div className="about-pair">
@@ -123,12 +127,12 @@ export function About() {
                   😇
                 </span>
                 <h3>천사와와</h3>
-                <span className="about-pair__sub">가능성을 봅니다</span>
+                <span className="about-pair__sub">강점·기회를 봅니다</span>
               </header>
               <p>
-                카드 안에서 <strong>가능성이 열려 있는 쪽</strong>을 읽습니다.
-                지금 당신이 미처 보지 못하고 있을 수 있는{" "}
-                <em>기회와 희망의 맥락</em>을 짚어줍니다.
+                카드 안에서 <strong>강점과 기회가 열려 있는 쪽</strong>을
+                읽습니다. 지금 당신이 미처 보지 못하고 있을 수 있는{" "}
+                <em>가능성의 맥락</em>을 짚어 줍니다.
               </p>
             </div>
           </article>
@@ -143,12 +147,12 @@ export function About() {
                   😈
                 </span>
                 <h3>악마와와</h3>
-                <span className="about-pair__sub">리스크를 봅니다</span>
+                <span className="about-pair__sub">리스크·주의점을 봅니다</span>
               </header>
               <p>
-                카드 안에서 <strong>조심해야 할 쪽</strong>을 읽습니다. 지금
-                당신이 알고 있지만 <em>외면하고 싶은 현실의 맥락</em>을
-                짚어줍니다.
+                카드 안에서 <strong>리스크와 주의점, 조심해야 할 쪽</strong>을
+                읽습니다. 지금 당신이 알고 있지만{" "}
+                <em>외면하고 싶은 빈틈의 맥락</em>을 짚어 줍니다.
               </p>
             </div>
           </article>
