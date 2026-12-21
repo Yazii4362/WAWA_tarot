@@ -3083,6 +3083,363 @@
   color: var(--muted);
 }
 
+/* ───────────────────────── HOME — 오늘의 카드 심층 읽기 ───────────────────────── */
+
+.daily-read {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 22px 2px 24px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  scroll-margin-top: 116px;
+}
+
+.daily-read__head {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.daily-read__eyebrow {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+}
+
+.daily-read__date {
+  font-size: 11.5px;
+  color: var(--faint);
+}
+
+.daily-read__hero {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.daily-read__thumb {
+  flex: 0 0 92px;
+  width: 92px;
+  aspect-ratio: 5 / 7.4;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--bg-sub);
+  box-shadow: var(--shadow-card);
+}
+
+.daily-read__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.daily-read__meta {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.daily-read__num {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--faint);
+}
+
+.daily-read__title {
+  font-size: 23px;
+  font-weight: 800;
+  line-height: 1.22;
+  letter-spacing: -0.035em;
+}
+
+.daily-read__rev {
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 0;
+  color: var(--demon);
+}
+
+.daily-read__stars {
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  color: var(--warm);
+  line-height: 1.2;
+}
+
+.daily-read__kw {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 2px;
+}
+
+.daily-read__block {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.daily-read__block--tip {
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--bg-sub);
+  border: 1px solid var(--line-soft);
+}
+
+.daily-read__label {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  color: var(--ink);
+  line-height: 1.5;
+}
+
+.daily-read__block--tip .daily-read__label {
+  color: var(--accent);
+}
+
+.daily-read__text {
+  font-size: 13.5px;
+  line-height: 1.75;
+  color: var(--ink-2);
+}
+
+.daily-read__text--prompt {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.daily-read__voices {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.daily-read__voice {
+  padding: 12px 14px;
+  border-radius: 14px;
+}
+
+.daily-read__voice--angel {
+  background: var(--angel-bg);
+  border: 1px solid var(--angel-line);
+}
+
+.daily-read__voice--demon {
+  background: var(--demon-bg);
+  border: 1px solid var(--demon-line);
+}
+
+.daily-read__voice--angel .daily-read__label {
+  color: var(--angel-deep);
+}
+
+.daily-read__voice--demon .daily-read__label {
+  color: var(--demon-deep);
+}
+
+.daily-read__voice p {
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: var(--ink);
+}
+
+.daily-read__links {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.daily-read__links .btn {
+  padding: 12px 12px;
+  font-size: 13px;
+}
+
+/* ───────────────────────── HOME — 타로 칼럼 & FAQ ───────────────────────── */
+
+.home-columns,
+.home-faq {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.home-section-head {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.home-section-head__eyebrow {
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+
+.home-section-head__title {
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.home-section-head__sub {
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.home-columns__list {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--line);
+}
+
+.home-column {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px 2px 20px;
+  border-bottom: 1px solid var(--line);
+}
+
+.home-column__num {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+}
+
+.home-column__title {
+  font-size: 16.5px;
+  font-weight: 800;
+  line-height: 1.4;
+  letter-spacing: -0.025em;
+}
+
+.home-column__body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.home-column__body p {
+  font-size: 13.5px;
+  line-height: 1.78;
+  color: var(--ink-2);
+}
+
+.home-column__link {
+  align-self: flex-start;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.home-column__link:hover {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.home-faq .faq-list {
+  gap: 8px;
+}
+
+.home-faq__more {
+  align-self: flex-start;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.home-faq__more:hover {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* ───────────────────────── ABOUT — 운영 현황 · 업데이트 이력 ───────────────────────── */
+
+.op-status {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  border-top: 1px solid var(--line);
+}
+
+.op-status__row {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  gap: 10px;
+  padding: 10px 2px;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.op-status__row dt {
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+.op-status__row dd {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.6;
+  color: var(--ink);
+}
+
+.op-log__heading {
+  margin-top: 4px;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.op-log {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.op-log__item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 14px 14px 16px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: #fff;
+}
+
+.op-log__date {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+}
+
+.op-log__title {
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.45;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.op-log__desc {
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--ink-2);
+}
+
 /* ───────────────────────── Small screens ───────────────────────── */
 
 @media (max-width: 380px) {

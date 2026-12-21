@@ -3,6 +3,45 @@ import { Link } from "react-router-dom";
 import { WawaMascot } from "../components/WawaMascot";
 import { useSeo } from "../utils/seo";
 
+/** 운영 현황 — 매체가 어떤 상태로 꾸준히 관리되고 있는지 한눈에 보여 준다 */
+const OPERATION_FACTS: { label: string; value: string }[] = [
+  { label: "서비스명", value: "와와타로 (WAWA TAROT)" },
+  { label: "공개일", value: "2026. 12. 16" },
+  { label: "최근 업데이트", value: "2026. 12. 21" },
+  {
+    label: "운영 형태",
+    value: "개인 운영 · 무료 서비스 (광고 수익으로 운영)",
+  },
+  {
+    label: "제공 콘텐츠",
+    value:
+      "메이저 아르카나 22장 타로 도감, 오늘의 카드 심층 읽기, 타로 칼럼·FAQ, 스프레드 4종",
+  },
+  {
+    label: "운영 원칙",
+    value: "읽기를 방해하지 않는 위치에만 광고 배치 · 질문/리딩 결과 서버 미저장",
+  },
+];
+
+/** 최근 업데이트 이력 — 날짜 역순 */
+const UPDATE_LOG: { date: string; title: string; desc: string }[] = [
+  {
+    date: "2026. 12. 21",
+    title: "오늘의 카드 심층 읽기 · 타로 칼럼 · FAQ 공개",
+    desc: "홈에 매일 바뀌는 메이저 카드 1장의 상징, 천사·악마 두 시선, 오늘의 작은 실천 팁과 스스로에게 던질 질문을 담은 심층 읽기 섹션을 추가했습니다. 타로를 더 잘 읽는 법을 다룬 칼럼 3편과 자주 묻는 질문 7개도 새로 정리했고, 사이트맵을 갱신했습니다.",
+  },
+  {
+    date: "2026. 12. 16",
+    title: "와와타로 공개 — 메이저 22장 양면 리딩 · 타로 도감 6,300자+ 오픈",
+    desc: "메이저 아르카나 22장 핵심 덱, 천사 와와(강점·기회)와 악마 와와(리스크·주의점)의 양면 리딩, 원카드·쓰리 카드·러브·파이브 카드 네 가지 스프레드를 공개했습니다. 22장 전체 해설을 담은 타로 도감(6,300자 이상)과 개인정보처리방침·이용약관·문의 페이지도 함께 열었습니다.",
+  },
+  {
+    date: "2026. 12. 16",
+    title: "모바일 퍼스트 순백 에디토리얼 UI 개편 · 검색 색인 등록",
+    desc: "480px 모바일 퍼스트 순백 에디토리얼 화면으로 전면 개편하고, Google Search Console에 사이트를 등록해 sitemap.xml을 제출했습니다. 라우트별 title·description·canonical을 정비해 검색엔진이 주요 페이지를 읽을 수 있도록 했습니다.",
+  },
+];
+
 export function About() {
   useSeo({
     title: "와와 소개 · 와와타로",
@@ -185,6 +224,47 @@ export function About() {
             <strong>어느 쪽을 먼저 볼지는 오늘의 당신이 결정합니다.</strong>
           </p>
         </div>
+      </motion.section>
+
+      {/* === 운영 현황 · 최근 업데이트 이력 === */}
+      <motion.section
+        className="about-block"
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 0.6, ease: "easeOut" }}
+        aria-labelledby="about-operation-title"
+      >
+        <div className="about-block__head">
+          <span className="about-block__badge" aria-hidden="true">
+            📋
+          </span>
+          <h2 id="about-operation-title">운영 현황 · 최근 업데이트</h2>
+        </div>
+        <p className="about-block__lead">
+          와와타로는 한 사람이 직접 기획·제작·운영하는 무료 타로 서비스입니다.
+          콘텐츠와 화면을 꾸준히 다듬으며 운영 현황을 이곳에 투명하게 기록합니다.
+        </p>
+
+        <dl className="op-status">
+          {OPERATION_FACTS.map((fact) => (
+            <div key={fact.label} className="op-status__row">
+              <dt>{fact.label}</dt>
+              <dd>{fact.value}</dd>
+            </div>
+          ))}
+        </dl>
+
+        <h3 className="op-log__heading">최근 업데이트 이력</h3>
+        <ol className="op-log">
+          {UPDATE_LOG.map((entry) => (
+            <li key={entry.title} className="op-log__item">
+              <span className="op-log__date">{entry.date}</span>
+              <strong className="op-log__title">{entry.title}</strong>
+              <p className="op-log__desc">{entry.desc}</p>
+            </li>
+          ))}
+        </ol>
       </motion.section>
 
       <motion.div
